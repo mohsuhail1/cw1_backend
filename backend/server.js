@@ -6,43 +6,57 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Logger middleware (required in CST3144)
 app.use((req, res, next) => {
     console.log(`${req.method} ${req.url} - ${new Date().toISOString()}`);
     next();
 });
 
-// Replace with your MongoDB Atlas connection string (or use Render Environment Variable)
-const uri = process.env.MONGODB_URI || 'YOUR_MONGODB_ATLAS_CONNECTION_STRING';
+const uri = process.env.MONGODB_URI;
 const client = new MongoClient(uri);
 let db;
 
-client.connect().then(() => {
-    db = client.db('after_school_lessons');
-    console.log('Connected to MongoDB');
+app.get('/', (req, res) => {
+    res.send('API is running');
 });
 
-// GET all lessons
 app.get('/collection/lessons', async (req, res) => {
-    const lessons = await db.collection('lessons').find({}).toArray();
-    res.json(lessons);
+    try {
+        const lessons = await db.collection('lessons').find({}).toArray();
+        res.json(lessons);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
-// POST a new order
 app.post('/collection/orders', async (req, res) => {
-    const result = await db.collection('orders').insertOne(req.body);
-    res.json(result);
+    try {
+        const result = await db.collection('orders').insertOne(req.body);
+        res.json(result);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
-// PUT update availableInventory for a lesson
 app.put('/collection/lessons/:id', async (req, res) => {
-    const result = await db.collection('lessons').updateOne(
-        { _id: new ObjectId(req.params.id) },
-        { $set: req.body }
-    );
-    res.json(result);
+    try {
+        const result = await db.collection('lessons').updateOne(
+            { _id: new ObjectId(req.params.id) },
+            { $set: req.body }
+        );
+        res.json(result);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
-// Render sets process.env.PORT automatically
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+client.connect()
+    .then(() => {
+        db = client.db('after_school_lessons');
+        console.log('Connected to MongoDB');
+        app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+    })
+    .catch(err => {
+        console.error('MongoDB connection failed:', err);
+        process.exit(1);
+    });
