@@ -1,20 +1,13 @@
 {
   "name": "cw1",
   "version": "1.0.0",
-  "description": "",
-  "homepage": "https://github.com/mohsuhail1/cw1#readme",
-  "bugs": {
-    "url": "https://github.com/mohsuhail1/cw1/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/mohsuhail1/cw1.git"
-  },
-  "license": "ISC",
-  "author": "",
-  "type": "commonjs",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "mongodb": "^6.3.0"
   }
 }
