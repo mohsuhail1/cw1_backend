@@ -11,6 +11,7 @@ app.use((req, res, next) => {
     next();
 });
 
+
 const uri = process.env.MONGODB_URI;
 const client = new MongoClient(uri);
 let db;
@@ -37,6 +38,7 @@ app.post('/collection/orders', async (req, res) => {
     }
 });
 
+
 app.put('/collection/lessons/:id', async (req, res) => {
     try {
         const result = await db.collection('lessons').updateOne(
@@ -60,3 +62,4 @@ client.connect()
         console.error('MongoDB connection failed:', err);
         process.exit(1);
     });
+    
