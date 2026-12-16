@@ -29,6 +29,7 @@ app.get('/collection/lessons', async (req, res) => {
     }
 });
 
+
 app.post('/collection/orders', async (req, res) => {
     try {
         const result = await db.collection('orders').insertOne(req.body);
@@ -62,4 +63,3 @@ client.connect()
         console.error('MongoDB connection failed:', err);
         process.exit(1);
     });
-    
